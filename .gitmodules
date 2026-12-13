@@ -1,0 +1,8 @@
+[submodule "data/co3d"]
+	path = data/co3d
+	url = https://github.com/abhigyan7/co3d.git
+	branch = implement-sequence-selection
+[submodule "gsplat"]
+	path = thirdparty/gsplat
+	url = https://github.com/abhigyan7/gsplat.git
+	branch = intrinsic_grads

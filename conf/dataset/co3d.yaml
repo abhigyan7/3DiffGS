@@ -1,0 +1,22 @@
+defaults:
+  - base_dataset
+  - view_sampler@view_sampler: co3d
+  - view_sampler@eval_view_sampler: co3d_eval
+
+name: co3d
+root: ${oc.env:CO3D_DIR}
+annotation_root: ${oc.env:CO3D_ANNOTATION_DIR}
+test_root: null
+test_annotation_root: null
+category: ['all_train']
+load_object_masks: false
+load_depths: false
+center_crop: true
+mask_holes: true
+verbose: false
+
+image_size: [224, 224]
+depth_size: [256, 256]
+
+use_lmdb_cache: false
+use_annotation_cache: false

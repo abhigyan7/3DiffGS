@@ -1,0 +1,4 @@
+export CO3D_DIR=
+export CO3D_ANNOTATION_DIR=
+# export PYTHONBREAKPOINT='IPython.core.debugger.set_trace' # QoL upgrade
+# export WANDB_SILENT=True

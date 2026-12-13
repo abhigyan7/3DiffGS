@@ -1,0 +1,133 @@
+# @package _global_
+defaults:
+  - /dataset@_group_.co3d: co3d
+  - /model: decent
+  - override /dataset/view_sampler@dataset.co3d.eval_view_sampler: co3d
+  - _self_
+
+wandb:
+  name:
+    3diffgs
+
+data_loader:
+  train:
+    batch_size: 4
+    num_workers: 8
+  val:
+    num_workers: 2
+
+dataset:
+  co3d:
+    view_sampler:
+      warm_up_steps: 0
+      num_context_views: 8
+      num_novel_views: 8
+      num_target_views: 0
+    depth_size:
+      - 16
+      - 16
+    load_depths: false
+    load_object_masks: false
+    verbose: true
+    use_annotation_cache: true
+    eval_view_sampler:
+      warm_up_steps: 0
+
+
+model:
+  encoder:
+    freeze_encoder: true
+    use_dpt: true
+    input_spatial_dim: 16
+    gaussian_adapter:
+      gaussian_scale_max: 0.1
+      sh_degree: 2
+      homogeneous: false
+    ray_endpoints_are_gaussian_means: false
+    self_condition_rgb: false
+    use_homogeneous: false
+    noise_scheduler:
+      beta_start: 0.0001
+      beta_end: 0.2
+    parameterization: plucker
+
+train:
+  first_view_dropout_prob: 0.0
+
+  low_res_loss: true
+  low_res_loss_until: 50000
+  random_num_images: true
+  visualize_batch_io_every_n_steps: 500
+
+  num_visualize: 2
+
+  self_conditioning: false
+  self_conditioning_downsampling_ratio: 1
+  self_conditioning_recalc_fwd: true
+
+  augment: true
+  augmentation_cfg:
+    angle_deg: 5
+    crop_scale: 0.1
+    swell: 0.1
+    start_from_step: 0
+    end_at_step: 100000
+  normalize_cameras: true
+
+  scale_fix_method: V0_at_dist_1
+  coordinate_system: optical_axis_intersection
+
+  validation_random_num_images: true
+
+trainer:
+  max_steps: 450000
+  val_check_interval: 20000
+  gradient_clip_val: 1.0
+  num_nodes: 1
+  accumulate_grad_batches: 6
+  num_val_batches: 750
+  precision: bf16-mixed
+
+loss:
+  min_snr: false
+  rgb:
+    enable: true
+    weight: 0.5
+  ray:
+    enable: true
+    weight: 1.0
+  novel:
+    enable: true
+    weight: 0.5
+  gmeanreg:
+    enable: true
+    weight: 0.5
+  depth_smoothness:
+    enable: true
+    weight: 0.01
+  scale_reg:
+    enable: true
+    clamp_min: 0.08
+    weight: 5.0
+  ray_rgb:
+    enable: true
+    weight: 0.3
+    apply_from: 300000
+    detach_gaussians: true
+  coupling:
+    enable: false
+    weight: 0.3
+  lpips:
+    enable: true
+    weight: 0.02
+    apply_from: 300000
+
+optimizer:
+  lr: 1e-4
+  warm_up_steps: 5000
+  freeze_backbone: true
+
+test:
+  self_conditioning: false
+  fit_camera_using_homography: false
+  ddpm: true

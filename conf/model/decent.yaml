@@ -1,0 +1,11 @@
+# @package _global_
+defaults:
+  - _self_
+
+model:
+  encoder:
+    depth: 16
+    mlp_ratio: 4.0
+    num_heads: 16
+    refinenet_feature_depth: 128
+    hidden_size: 768

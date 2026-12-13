@@ -1,0 +1,42 @@
+name: diffusion
+depth: 8
+width: 16
+hidden_size: 1152
+P: 1
+max_num_images: 16
+num_heads: 16
+mlp_ratio: 4.0
+refinenet_feature_depth: 256
+input_spatial_dim: 256
+
+gaussian_regressor_channels: 64
+
+freeze_encoder: true
+feature_extractor: dino
+use_homogeneous: true
+freeze_transformer: false
+
+ray_endpoints_are_gaussian_means: false
+
+self_condition_rgb: false
+
+use_dpt: true
+dpt_rays: false
+
+regression: false
+
+parameterization: origin_direction
+
+noise_scheduler:
+  max_timesteps: 100
+  beta_start: 0.0120
+  beta_end: 0.00085
+  cos_power: 2
+  num_inference_steps: 100
+  schedule_type: linear
+
+gaussian_adapter:
+  gaussian_scale_min: 1e-10
+  gaussian_scale_max: 0.03
+  sh_degree: 2
+  homogeneous: true

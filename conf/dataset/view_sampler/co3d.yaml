@@ -1,0 +1,15 @@
+num_context_views: 8
+num_target_views: 1
+num_novel_views: 8
+name: co3d
+
+# these define the range in which we sample the context and target views
+min_extent: 45
+max_extent: 100
+initial_min_extent: 10
+initial_max_extent: 20
+
+# We want novel views to be close to contexts and targets
+novel_view_gap: 5
+
+warm_up_steps: 200000
